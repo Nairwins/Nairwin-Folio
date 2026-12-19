@@ -23,7 +23,8 @@ const camera = new THREE.PerspectiveCamera(
 
 // --- Camera Setup ---
 const defaultCameraPos = new THREE.Vector3();
-if (window.innerWidth > 1000) {
+const isNarrowScreen = () => window.innerWidth <= 1000 || window.innerWidth / window.innerHeight < 1;
+if (!isNarrowScreen()) {
   defaultCameraPos.set(-13, 7.2, -2);
 } else {
   defaultCameraPos.set(-30, 10, -2);
@@ -401,7 +402,7 @@ const toggleMute = (e) => {
 
 let currentLanguage = 'en';
 const updateLanguageText = () => {
-  document.querySelectorAll('[data-en]').forEach(element => {
+  document.querySelectorAll('[data-en], [data-en-placeholder]').forEach(element => {
     if (element.hasAttribute('data-en-placeholder')) {
       element.placeholder = currentLanguage === 'en' 
         ? element.getAttribute('data-en-placeholder') 
@@ -635,7 +636,7 @@ window.addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(sizes.width, sizes.height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  if (window.innerWidth > 1000) defaultCameraPos.set(-13, 7.2, -2);
+  if (!isNarrowScreen()) defaultCameraPos.set(-13, 7.2, -2);
   else defaultCameraPos.set(-30, 10, -2);
 })
 
