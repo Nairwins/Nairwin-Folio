@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/src/favicon/Icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Firestar</title>
 
     <style>
@@ -40,18 +40,24 @@
     }
 
     .loading-text {
-      font-size: 30px;
+      font-size: clamp(20px, 5.5vw, 30px);
       letter-spacing: 2px;
+      width: 90vw;
+      line-height: 1.2;
       position: fixed;
-      top: 37%;
+      top: 33%;
       left: 50%;
       transform: translate(-50%, -50%);
     }
 
     /* Moon Loader */
     .moon-loader {
-      width: 10vw;
-      height: 10vw;
+      --moon-size: clamp(48px, min(20vw, 15vh), 140px);
+      width: var(--moon-size);
+      height: var(--moon-size);
+      position: fixed;
+      top: 6%;
+      left: calc(50% - var(--moon-size) / 2);
       border-radius: 50%;
       background: linear-gradient(135deg, #f5f5dc 0%, #fffacd 100%);
       box-shadow: 0 0 40px rgba(255, 250, 205, 0.6);
@@ -75,7 +81,7 @@
       position: fixed;
       top: 50%;
       left: 50%;
-      width: 50%;
+      width: min(80vw, 520px);
       height: 20px;
       transform: translate(-50%, -50%);
       border-radius: 50px;
@@ -92,8 +98,9 @@
       top: 65%;
       left: 50%;
       transform: translate(-50%, -50%);
-      padding: 15px 50px;
-      font-size: 20px;
+      padding: 14px clamp(24px, 8vw, 50px);
+      white-space: nowrap;
+      font-size: clamp(15px, 4.5vw, 20px);
       letter-spacing: 3px;
       font-weight: bold;
       text-transform: uppercase;
@@ -158,16 +165,18 @@
             <p data-en="Hi, I'm Tayebi Soufiane." data-fr="Bonjour, je suis Tayebi Soufiane.">
               Hi, I'm Tayebi Soufiane.
             </p>
-            <p data-en="I'm a high-end technology enthusiast blending System Development, Robotics, and 3D development. 
-                      With a background in game development and electronics & computer science, I enjoy creating solutions 
-                      bridging virtual and physical worlds, from Device Driver programming to Robotics." 
-              data-fr="Je suis un passionné de technologie haut de gamme combinant l'intégration de systèmes, la robotique et le développement 3D. 
-                      Avec un parcours en développement de jeux et en électronique & informatique, j'aime créer des solutions 
-                      qui relient les mondes virtuels et physiques, du développement de pilotes aux projets de robotique.">
-              I'm a high-end technology enthusiast blending System Development, Robotics, and 3D development. 
-              With a background in game development and electronics & computer science, I enjoy creating solutions 
-              bridging virtual and physical worlds, from Device Driver programming to Robotics.
-            </p> 
+            <p data-en="I&#x27;m the kind of engineer who gets way too excited when a pipeline turns green on the first try. By day I wire up CI/CD, Kubernetes and Terraform so apps ship without drama. By night I&#x27;m deep in CUDA kernels, watching thousands of light rays bend around a black hole I coded myself."
+              data-fr="Je suis le genre d&#x27;ingénieur qui s&#x27;emballe un peu trop quand un pipeline passe au vert du premier coup. Le jour, je branche CI/CD, Kubernetes et Terraform pour que les applications partent en production sans drame. La nuit, je plonge dans les kernels CUDA, à regarder des milliers de rayons de lumière se courber autour d&#x27;un trou noir que j&#x27;ai codé moi-même.">
+              I'm the kind of engineer who gets way too excited when a pipeline turns green on the first try. By day I wire up CI/CD, Kubernetes and Terraform so apps ship without drama. By night I'm deep in CUDA kernels, watching thousands of light rays bend around a black hole I coded myself.
+            </p>
+            <p data-en="What I love most is that tiny &quot;yes!&quot; moment: a GPU finally running at full speed, a model answering in milliseconds, a deploy that just works. I build things to watch them run, break them on purpose, and then make them faster."
+              data-fr="Ce que j&#x27;aime le plus, c&#x27;est ce petit « yes ! » : un GPU qui tourne enfin à pleine vitesse, un modèle qui répond en quelques millisecondes, un déploiement qui marche tout simplement. Je construis pour voir tourner, casser exprès, puis aller plus vite.">
+              What I love most is that tiny "yes!" moment: a GPU finally running at full speed, a model answering in milliseconds, a deploy that just works. I build things to watch them run, break them on purpose, and then make them faster.
+            </p>
+            <p data-en="Right now I&#x27;m deep into Vulkan and AI agents, and always hunting for the next hard problem. Got one? Come say hi!"
+              data-fr="En ce moment, je suis plongé dans Vulkan et les agents IA, toujours à la chasse du prochain problème costaud. Vous en avez un ? Venez me dire bonjour !">
+              Right now I'm deep into Vulkan and AI agents, and always hunting for the next hard problem. Got one? Come say hi!
+            </p>
 
             <div class="languages">
               <p data-en="Languages:" data-fr="Langues :">Languages:</p>
@@ -244,6 +253,23 @@
       <!-- ====================== Section 3: Career ====================== -->
     <div class="sub-section-group" data-for="section3">
       <div class="sub-section sub-active">
+        <div class="sub-section-title">
+          <span data-en="DevOps Engineer" data-fr="Ingénieur DevOps">DevOps Engineer</span>
+          <img src="/icon/HeavensEye.png" alt="icon" class="subsection-icon" />
+        </div>
+        <div class="sub-section-text">
+          <p class="job-meta" data-en="Orange Groupe (Sofrecom) · Rabat · Feb 2026 – Present" data-fr="Orange Groupe (Sofrecom) · Rabat · Févr. 2026 – Présent">Orange Groupe (Sofrecom) · Rabat · Feb 2026 – Present</p>
+          <ul class="job-points">
+          <li data-en="Contributed to the delivery of a Django application with Python in an Agile environment, following DevOps workflows." data-fr="Contribué à la livraison d&#x27;une application Django en Python dans un environnement Agile, selon les pratiques DevOps.">Contributed to the delivery of a Django application with Python in an Agile environment, following DevOps workflows.</li>
+          <li data-en="Designed GitLab CI/CD pipelines to automate application builds, testing, and cloud deployment for 10K+ clients." data-fr="Conçu des pipelines GitLab CI/CD pour automatiser le build, les tests et le déploiement cloud d&#x27;une application pour plus de 10 000 clients.">Designed GitLab CI/CD pipelines to automate application builds, testing, and cloud deployment for 10K+ clients.</li>
+          <li data-en="Orchestrated with Kubernetes the containerized deployment of the application&#x27;s Docker image in the cloud." data-fr="Orchestré avec Kubernetes le déploiement conteneurisé de l&#x27;image Docker de l&#x27;application dans le cloud.">Orchestrated with Kubernetes the containerized deployment of the application&#x27;s Docker image in the cloud.</li>
+          <li data-en="Provisioned cloud infrastructure with Terraform and configured 8 AWS Red Hat Linux VMs with Ansible." data-fr="Provisionné l&#x27;infrastructure cloud avec Terraform et configuré 8 VM AWS Red Hat Linux avec Ansible.">Provisioned cloud infrastructure with Terraform and configured 8 AWS Red Hat Linux VMs with Ansible.</li>
+          <li data-en="Developed an AI RAG system for Confluence documentation with GitHub Actions and API services, using an internally hosted LLM behind the company proxy to keep data confidential, reducing the team&#x27;s workload." data-fr="Développé un système RAG IA pour la documentation Confluence avec GitHub Actions et des services API, via un LLM hébergé en interne derrière le proxy de l&#x27;entreprise pour garder les données confidentielles, réduisant la charge de l&#x27;équipe.">Developed an AI RAG system for Confluence documentation with GitHub Actions and API services, using an internally hosted LLM behind the company proxy to keep data confidential, reducing the team&#x27;s workload.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-section">
         <div class="sub-section-title">
           <span data-en="Automation Engineer" data-fr="Ingénieur Automatisation">Automation Engineer</span>
           <img src="/icon/HeavensEye.png" alt="icon" class="subsection-icon" />
@@ -328,7 +354,7 @@
 
             <!-- ========== PROGRAMMING ========== -->
             <div class="skill-category">
-              <div class="category-header" onclick="toggleCategory(this)">
+              <div class="category-header">
                 <span data-en="Software Programming" data-fr="Programmation Logicielle">Software Programming</span>
                 <span class="toggle-icon">-</span>
               </div>
@@ -349,7 +375,7 @@
 
             <!-- ========== AI / Machine Learning ========== -->
             <div class="skill-category">
-              <div class="category-header" onclick="toggleCategory(this)">
+              <div class="category-header">
                 <span data-en="AI/ML & Data" data-fr="IA/ML & Données">AI/ML & Data</span>
                 <span class="toggle-icon">+</span>
               </div>
@@ -376,7 +402,7 @@
 
             <!-- ========== Web ========== -->
             <div class="skill-category">
-              <div class="category-header" onclick="toggleCategory(this)">
+              <div class="category-header">
                 <span data-en="Web Development" data-fr="Développement Web">Web Development</span>
                 <span class="toggle-icon">+</span>
               </div>
@@ -399,7 +425,7 @@
 
             <!-- ========== Hardware ========== -->
             <div class="skill-category">
-              <div class="category-header" onclick="toggleCategory(this)">
+              <div class="category-header">
                 <span data-en="Hardware / IOT" data-fr="Matériel / IOT">Hardware / Robotics</span>
                 <span class="toggle-icon">+</span>
               </div>
@@ -422,7 +448,7 @@
 
             <!-- ========== Others ========== -->
             <div class="skill-category">
-              <div class="category-header" onclick="toggleCategory(this)">
+              <div class="category-header">
                 <span data-en="Others" data-fr="Autres">Others</span>
                 <span class="toggle-icon">+</span>
               </div>
@@ -478,254 +504,145 @@
 
             <!-- Project 1 -->
             <div class="project" data-position="0">
-              <div class="project-image"><img src="/images/Jarvis.png" alt="AI Assistant" /></div>
+              <div class="project-image"><img src="/images/Resustar.png" alt="Resustar career copilot" loading="lazy" /></div>
               <div class="project-content">
-                <h2 class="project-title" data-en="Jarvis The Car Assistant" data-fr="Jarvis L'Assistant Voiture">Jarvis The Car Assistant</h2>
-                
-                <p class="project-description" 
-                  data-en="Jarvis an Autonomous and Voice-Interactive Smart Car built from scratch on Jetson Nano. With Optimized CUDA/TensorRT pipelines." 
-                  data-fr="Jarvis une Voiture Intelligente Autonome et Interactive Vocale construite à partir de zéro sur Jetson Nano. Avec des pipelines CUDA/TensorRT optimisés.">
-                   Jarvis an Autonomous and Voice-Interactive Smart Car built from scratch on Jetson Nano. With Optimized CUDA/TensorRT pipelines.
-                </p>
-
-                <p class="project-description" 
-                  data-en="Custom Hardware with Sensors and motor encoders. Implementation of Advanced AI and" 
-                  data-fr="Matériel personnalisé avec capteurs et codeurs de moteur. Implémentation d'IA avancée et">
-                   Custom Hardware with Sensors and motor encoders. Implementation of Advanced AI and
-                </p>
-
-                <p class="project-description" 
-                  data-en="Complete control with a Control Panel for Real-Time Monitoring, and Mode Switching through a Web Interface in a control unit enabling Manual Control (Arrows/Dual Shock Controller) through LAN/HTTP communication." 
-                  data-fr="Contrôle complet avec un Panneau de Contrôle pour la Surveillance en Temps Réel, et le Changement de Mode via une Interface Web dans une unité de contrôle permettant le Contrôle Manuel (Flèches/Manette Dual Shock) via communication LAN/HTTP.">
-                   Complete control with a Control Panel for Real-Time Monitoring, and Mode Switching through a Web Interface in a control unit enabling Manual Control (Arrows/Dual Shock Controller) through LAN/HTTP communication.
-                </p>
-
-                <p class="project-description" 
-                  data-en="It can Talk & Listen, Recognize Faces, Follow Lanes, Read Traffic signs, Track Colors, Follow You when asked, and even Greet you using a chosen Cloned Voice and Personality selectable by the user." 
-                  data-fr="Il peut Parler & Écouter, Reconnaître les Visages, Suivre les Voies, Lire les Panneaux de Signalisation, Suivre les Couleurs, Vous Suivre quand demandé, et même Vous Saluer en utilisant une Voix Clonée choisie et une Personnalité sélectionnable par l'utilisateur.">
-                   It can Talk & Listen, Recognize Faces, Follow Lanes, Read Traffic signs, Track Colors, Follow You when asked, and even Greet you using a chosen Cloned Voice and Personality selectable by the user.
-                </p>
-
-                <p class="project-description" 
-                  data-en="Everything runs locally with low latency, real-time responses, and a minimum of 10+ FPS performance under heavy load." 
-                  data-fr="Tout fonctionne localement avec une faible latence, des réponses en temps réel, et une performance minimale de 10+ FPS sous charge lourde.">
-                   Everything runs locally with low latency, real-time responses, and a minimum of 10+ FPS performance under heavy load.
-                </p>
-                
-
+                <h2 class="project-title" data-en="Resustar: AI-Powered Career Copilot" data-fr="Resustar : Copilote de Carrière Propulsé par l&#x27;IA">Resustar: AI-Powered Career Copilot</h2>
+                <ul class="project-points">
+                  <li data-en="Built and deployed a multilingual AI-powered SaaS using Claude Code for job optimization and interview simulation." data-fr="Conçu et déployé un SaaS multilingue propulsé par l&#x27;IA avec Claude Code pour l&#x27;optimisation de candidatures et la simulation d&#x27;entretiens.">Built and deployed a multilingual AI-powered SaaS using Claude Code for job optimization and interview simulation.</li>
+                  <li data-en="Implemented OAuth authentication and secured PostgreSQL access with rate limiting, supporting over 100K clients." data-fr="Mis en place l&#x27;authentification OAuth et sécurisé l&#x27;accès PostgreSQL avec limitation de débit, pour plus de 100 000 clients.">Implemented OAuth authentication and secured PostgreSQL access with rate limiting, supporting over 100K clients.</li>
+                  <li data-en="Automated job listing extraction with a web scraping API and GitHub Actions, and integrated monetization with Stripe." data-fr="Automatisé l&#x27;extraction d&#x27;offres d&#x27;emploi via une API de web scraping et GitHub Actions, et intégré la monétisation avec Stripe.">Automated job listing extraction with a web scraping API and GitHub Actions, and integrated monetization with Stripe.</li>
+                </ul>
                 <hr>
-
-                <p class="project-skills" 
-                  data-en="Skills: Jetson, CUDA, LLM, Speech-To-Text, TTS, YOLO, Deep Learning, Face Recognition, Lane Detection, TensorRT Optimization, HTTP/LAN Control, Flask API" 
-                  data-fr="Compétences : Jetson, CUDA, LLM, Reconnaissance Vocale, Synthèse Vocale, YOLO, Apprentissage Profond, Reconnaissance Faciale, Détection de Voie, Optimisation TensorRT, Contrôle HTTP/LAN, API Flask">
-                   Skills: Jetson, CUDA, LLM, Speech-To-Text, TTS, YOLO, Deep Learning, Face Recognition, Lane Detection, TensorRT Optimization, HTTP/LAN Control, Flask API
-                </p>
-
+                <p class="project-skills" data-en="Skills: Claude Code, SaaS, OAuth, PostgreSQL, Rate Limiting, Web Scraping, GitHub Actions, Stripe" data-fr="Compétences : Claude Code, SaaS, OAuth, PostgreSQL, Limitation de Débit, Web Scraping, GitHub Actions, Stripe">Skills: Claude Code, SaaS, OAuth, PostgreSQL, Rate Limiting, Web Scraping, GitHub Actions, Stripe</p>
               </div>
             </div>
-
-
-
 
             <!-- Project 2 -->
             <div class="project" data-position="1">
-              <div class="project-image"><img src="/images/Flappy.png" alt="AI Assistant" /></div>
+              <div class="project-image"><img src="/images/CudaBlackHole.png" alt="CUDA black hole simulation" loading="lazy" /></div>
               <div class="project-content">
-                <h2 class="project-title" data-en="Flappy Bird AI Agent" data-fr="Agent IA Flappy Bird">Flappy Bird AI Agent</h2>
-
-                <p class="project-description" 
-                  data-en="A complete Flappy Bird game fully implemented in C++, followed by the development of two advanced RL agents capable of playing the game autonomously." 
-                  data-fr="Un jeu Flappy Bird complet entièrement implémenté en C++, suivi du développement de deux agents d'apprentissage par renforcement avancés capables de jouer au jeu de manière autonome.">
-                   A complete Flappy Bird game fully implemented in C++, followed by the development of two advanced RL agents capable of playing the game autonomously.
-                </p>
-
-                <p class="project-description" 
-                  data-en="The goal was to create an unbeatable AI agent by comparing Genetic Algorithms versus Proximal Policy Optimization (PPO)." 
-                  data-fr="L'objectif était de créer un agent IA imbattable en comparant les Algorithmes Génétiques à l'Optimisation de Politique Proximale (PPO).">
-                   The goal was to create an unbeatable AI agent by comparing Genetic Algorithms versus Proximal Policy Optimization (PPO).
-                </p>
-
-                <p class="project-description"></p>
-
-                <p class="project-description" data-en="Results :" data-fr="Résultats :">Results :</p>
-
-                <p class="project-description" 
-                  data-en="- Genetic Algorithms: Achieved perfect performance on static levels (fixed patterns). Lightweight, extremely fast training." 
-                  data-fr="- Algorithmes Génétiques : Performance parfaite sur les niveaux statiques (motifs fixes). Léger, entraînement extrêmement rapide.">
-                   - Genetic Algorithms: Achieved perfect performance on static levels (fixed patterns). Lightweight, extremely fast training.
-                </p>
-
-                <p class="project-description" 
-                  data-en="- PPO Agent (Neural Network): Achieved 100% success rate in randomized scenarios, effectively making the bird unkillable." 
-                  data-fr="- Agent PPO (Réseau de Neurones) : Taux de réussite de 100% dans des scénarios randomisés, rendant effectivement l'oiseau invincible.">
-                   - PPO Agent (Neural Network): Achieved 100% success rate in randomized scenarios, effectively making the bird unkillable.
-                </p>
-
-
+                <h2 class="project-title" data-en="CUDA-Accelerated Black Hole in OpenGL" data-fr="Trou Noir Accéléré par CUDA en OpenGL">CUDA-Accelerated Black Hole in OpenGL</h2>
+                <ul class="project-points">
+                  <li data-en="Developed a C++ real-time 2D/3D black hole simulation in OpenGL for light ray visualization with RK4 algorithms." data-fr="Développé en C++ une simulation temps réel 2D/3D de trou noir sous OpenGL pour visualiser les rayons lumineux avec des algorithmes RK4.">Developed a C++ real-time 2D/3D black hole simulation in OpenGL for light ray visualization with RK4 algorithms.</li>
+                  <li data-en="Offloaded heavy computations to CUDA kernels enabling real-time parallel processing of thousands of light rays." data-fr="Délégué les calculs lourds à des kernels CUDA pour traiter en parallèle et en temps réel des milliers de rayons lumineux.">Offloaded heavy computations to CUDA kernels enabling real-time parallel processing of thousands of light rays.</li>
+                  <li data-en="Crafted optimised GLSL shaders for physically accurate light propagation and realistic GPU-based rendering." data-fr="Conçu des shaders GLSL optimisés pour une propagation de la lumière physiquement précise et un rendu GPU réaliste.">Crafted optimised GLSL shaders for physically accurate light propagation and realistic GPU-based rendering.</li>
+                </ul>
                 <hr>
-
-                <p class="project-skills" 
-                  data-en="Skills: C++, Reinforcement Learning, PPO, Genetic Algorithm, Neural Networks, Game Development" 
-                  data-fr="Compétences : C++, Apprentissage par Renforcement, PPO, Algorithme Génétique, Réseaux de Neurones, Développement de Jeux">
-                   Skills: C++, Reinforcement Learning, PPO, Genetic Algorithm, Neural Networks, Game Development
-                </p>
-
+                <p class="project-skills" data-en="Skills: C++, CUDA, OpenGL, GLSL, RK4, Ray Tracing, Physics Simulation" data-fr="Compétences : C++, CUDA, OpenGL, GLSL, RK4, Lancer de Rayons, Simulation Physique">Skills: C++, CUDA, OpenGL, GLSL, RK4, Ray Tracing, Physics Simulation</p>
               </div>
             </div>
-
-
-
-
 
             <!-- Project 3 -->
             <div class="project" data-position="2">
-              <div class="project-image"><img src="/images/Maze.png" alt="AI Assistant" /></div>
+              <div class="project-image"><img src="/images/CudaRaytracer.png" alt="CUDA path tracer" loading="lazy" /></div>
               <div class="project-content">
-                <h2 class="project-title" data-en="Generative Maze Solver" data-fr="Générateur et Solveur de Labyrinthe">Generative Maze Solver</h2>
-
-                <p class="project-description" 
-                  data-en="Generative Maze Solver is a Python Procedural Generative Mazes of customizable size using the Prim's Algorithm. Implemented with a GUI interface and a QT conversion for Desktop app usage." 
-                  data-fr="Générateur et Solveur de Labyrinthe est un générateur procédural de labyrinthes en Python de taille personnalisable utilisant l'algorithme de Prim. Implémenté avec une interface graphique et une conversion QT pour une utilisation en application de bureau.">
-                   Generative Maze Solver is a Python Procedural Generative Mazes of customizable size using the Prim's Algorithm. Implemented with a GUI interface and a QT conversion for Desktop app usage.
-                </p>
-
-                <p class="project-description" 
-                  data-en="Users can Randomize the Start and Goal positions inside the maze with an implemented GUI interface." 
-                  data-fr="Les utilisateurs peuvent randomiser les positions de Départ et d'Arrivée dans le labyrinthe avec une interface graphique implémentée.">
-                   Users can Randomize the Start and Goal positions inside the maze with an implemented GUI interface.
-                </p>
-
-                <p class="project-description" 
-                  data-en="Enter triggers an A* path finding algorithm to compute the shortest path to the goal. Fast interactive Python application." 
-                  data-fr="Entrée déclenche un algorithme de recherche de chemin A* pour calculer le chemin le plus court vers l'objectif. Application Python interactive rapide.">
-                   Enter triggers an A* path finding algorithm to compute the shortest path to the goal. Fast interactive Python application.
-                </p>
-
-
+                <h2 class="project-title" data-en="CUDA-Accelerated Raytracer in OpenGL" data-fr="Raytracer Accéléré par CUDA en OpenGL">CUDA-Accelerated Raytracer in OpenGL</h2>
+                <ul class="project-points">
+                  <li data-en="Built a GPU path tracing engine in CUDA C++ implementing parallel ray generation and PBR material scattering." data-fr="Construit un moteur de path tracing GPU en CUDA C++ avec génération de rayons parallèle et diffusion de matériaux PBR.">Built a GPU path tracing engine in CUDA C++ implementing parallel ray generation and PBR material scattering.</li>
+                  <li data-en="Optimized CUDA kernels for real-time rendering and image reconstruction with stochastic Monte Carlo via cuRAND." data-fr="Optimisé les kernels CUDA pour le rendu temps réel et la reconstruction d&#x27;image par Monte Carlo stochastique via cuRAND.">Optimized CUDA kernels for real-time rendering and image reconstruction with stochastic Monte Carlo via cuRAND.</li>
+                  <li data-en="Implemented OpenGL interop for a full GPU rendering pipeline with interactive camera navigation and scene control." data-fr="Implémenté l&#x27;interopérabilité OpenGL pour un pipeline de rendu 100 % GPU avec navigation caméra interactive et contrôle de la scène.">Implemented OpenGL interop for a full GPU rendering pipeline with interactive camera navigation and scene control.</li>
+                </ul>
                 <hr>
-
-                <p class="project-skills" 
-                  data-en="Skills: Generative AI(Level Generation), A* Algorithm, Algorithm Optimization, Path Finding, PyQT, GUI" 
-                  data-fr="Compétences : IA Générative (Génération de Niveaux), Algorithme A*, Optimisation d'Algorithme, Recherche de Chemin, PyQT, Interface Graphique">
-                   Skills: Generative AI(Level Generation), A* Algorithm, Algorithm Optimization, Path Finding, PyQT, GUI
-                </p>
-
+                <p class="project-skills" data-en="Skills: CUDA C++, cuRAND, Path Tracing, PBR, Monte Carlo, OpenGL Interop" data-fr="Compétences : CUDA C++, cuRAND, Path Tracing, PBR, Monte Carlo, Interop OpenGL">Skills: CUDA C++, cuRAND, Path Tracing, PBR, Monte Carlo, OpenGL Interop</p>
               </div>
             </div>
-
-
-
-
-
 
             <!-- Project 4 -->
-            <div class="project" data-position="-2">
-              <div class="project-image"><img src="/images/BlackHole.png" alt="Black Hole Simulation" /></div>
+            <div class="project" data-position="3">
+              <div class="project-image"><img src="/images/Vulkan.png" alt="Vulkan renderer" loading="lazy" /></div>
               <div class="project-content">
-                <h2 class="project-title" data-en="Black-Hole Simulation" data-fr="Simulation de Trou Noir">Black-Hole Simulation</h2>
-
-                <p class="project-description" 
-                  data-en="Explored how light bends around one of the largest black holes known, Ton618, using C++ simulations with three approaches: 2D ray tracing, 3D OpenGL rendering, and a fully realistic visualization." 
-                  data-fr="Exploration de la façon dont la lumière se courbe autour de l'un des plus grands trous noirs connus, Ton618, à l'aide de simulations C++ avec trois approches : traçage de rayons 2D, rendu 3D OpenGL et visualisation réaliste complète.">
-                  Explored how light bends around one of the largest black holes known, Ton618, using C++ simulations with three approaches: 2D ray tracing, 3D OpenGL rendering, and a fully realistic visualization.
-                </p>
-
-                <p class="project-description" 
-                  data-en="strong>2D Ray Tracing:/strong> Minimal 2D simulation using the Schwarzschild formula to visualize how rays curve near the black hole’s center." 
-                  data-fr="strong>Ray Tracing 2D :/strong> Simulation 2D minimale utilisant la formule de Schwarzschild pour visualiser la courbure des rayons près du centre du trou noir.">
-                  <strong>2D Ray Tracing:</strong> Minimal 2D simulation using the Schwarzschild formula to visualize how rays curve near the black hole’s center.
-                </p>
-
-                <p class="project-description" 
-                  data-en="strong>3D OpenGL Simulation:/strong> Extended into 3D with CUDA acceleration for heavy computations, allowing real-time visualization of bending rays in space." 
-                  data-fr="strong>Simulation 3D OpenGL :/strong> Extension en 3D avec accélération CUDA pour les calculs lourds, permettant de visualiser en temps réel les rayons se courbant dans l'espace.">
-                  <strong>3D OpenGL Simulation:</strong> Extended into 3D with CUDA acceleration for heavy computations, allowing real-time visualization of bending rays in space.
-                </p>
-
-                <p class="project-description" 
-                  data-en="strong>Ton618 Realistic Visualization:/strong> Added spinning accretion disks, gravitational lensing, and Doppler color shifts for a lifelike black hole simulation." 
-                  data-fr="strong>Visualisation réaliste de Ton618 :/strong> Ajout de disques d'accrétion en rotation, lentille gravitationnelle et décalages de couleur Doppler pour une simulation réaliste du trou noir.">
-                  <strong>Ton618 Realistic Visualization:</strong> Added spinning accretion disks, gravitational lensing, and Doppler color shifts for a lifelike black hole simulation.
-                </p>
-
-                <p class="project-description" 
-                  data-en="This project was a fun way to combine physics, GPU computing, and graphics programming. Watching light bend in 3D space was truly amazing." 
-                  data-fr="Ce projet a été un moyen amusant de combiner physique, calcul GPU et programmation graphique. Voir la lumière se courber dans l'espace 3D était vraiment impressionnant.">
-                  This project was a fun way to combine physics, GPU computing, and graphics programming. Watching light bend in 3D space was truly amazing.
-                </p>
-                
-
+                <h2 class="project-title" data-en="Vulkan GPU Physics Engine in C++" data-fr="Moteur Physique GPU Vulkan en C++">Vulkan GPU Physics Engine in C++</h2>
+                <span class="project-status" data-en="Ongoing" data-fr="En cours">Ongoing</span>
+                <ul class="project-points">
+                  <li data-en="Built a Vulkan 3D renderer with explicit GPU memory management and optimized CPU–GPU synchronization." data-fr="Construit un moteur de rendu 3D Vulkan avec gestion explicite de la mémoire GPU et synchronisation CPU–GPU optimisée.">Built a Vulkan 3D renderer with explicit GPU memory management and optimized CPU–GPU synchronization.</li>
+                  <li data-en="Implemented swap chain management, V-Sync and push constants for smooth frame pacing with optimized shaders." data-fr="Implémenté la gestion de la swap chain, la V-Sync et les push constants pour un rythme d&#x27;images fluide avec des shaders optimisés.">Implemented swap chain management, V-Sync and push constants for smooth frame pacing with optimized shaders.</li>
+                  <li data-en="Designed graphics pipelines with descriptor sets and point lights. Currently adding interactive physics and raytracing." data-fr="Conçu des pipelines graphiques avec descriptor sets et lumières ponctuelles. Ajout en cours de la physique interactive et du raytracing.">Designed graphics pipelines with descriptor sets and point lights. Currently adding interactive physics and raytracing.</li>
+                </ul>
                 <hr>
-
-                <p class="project-skills" 
-                  data-en="Skills: C++, CUDA, OpenGL, GLSL/Shaders, Ray Tracing, General Relativity, Parallel Computing, Physical Simulation, Performance Optimization" 
-                  data-fr="Compétences : C++, CUDA, OpenGL, GLSL/Shaders, Tracé de Rayons, Relativité Générale, Calcul Parallèle, Simulation Physique, Optimisation des Performances">
-                  Skills: C++, CUDA, OpenGL, GLSL/Shaders, Ray Tracing, General Relativity, Parallel Computing, Physical Simulation, Performance Optimization
-                </p>
-
+                <p class="project-skills" data-en="Skills: Vulkan, C++, GLSL/SPIR-V, Swap Chain, Descriptor Sets, Physics, GPU Sync" data-fr="Compétences : Vulkan, C++, GLSL/SPIR-V, Swap Chain, Descriptor Sets, Physique, Synchro GPU">Skills: Vulkan, C++, GLSL/SPIR-V, Swap Chain, Descriptor Sets, Physics, GPU Sync</p>
               </div>
             </div>
-
-
-
-
-
-
 
             <!-- Project 5 -->
-            <div class="project" data-position="-1">
-              <div class="project-image"><img src="/images/UE5.png" alt="AI Assistant" /></div>
+            <div class="project" data-position="4">
+              <div class="project-image"><img src="/images/GpuProfiler.png" alt="GPU profiler" loading="lazy" /></div>
               <div class="project-content">
-                <h2 class="project-title" data-en="Boss Fight AI Agent" data-fr="Agent IA de Combat de Boss"> Boss Fight AI Agent </h2>
-
-                <p class="project-description" 
-                  data-en="In Unreal Engine 5 I Developed an immersive, Elden Ring-inspired Boss Fight featuring a sophisticated boss AI with DLSS optimization." 
-                  data-fr="Dans Unreal Engine 5, j'ai développé un Combat de Boss immersif inspiré d'Elden Ring mettant en vedette une IA de boss sophistiquée avec optimisation DLSS.">
-                   In Unreal Engine 5 I Developed an immersive, Elden Ring-inspired Boss Fight featuring a sophisticated boss AI with DLSS optimization.
-                </p>
-
-                <p class="project-description" 
-                  data-en="The project culminates in the creation of a Reinforcement Learning (PPO) Agent trained to adapt to the boss's attack patterns." 
-                  data-fr="Le projet culmine avec la création d'un Agent d'Apprentissage par Renforcement (PPO) entraîné à s'adapter aux modèles d'attaque du boss.">
-                   The project culminates in the creation of a Reinforcement Learning (PPO) Agent trained to adapt to the boss's attack patterns.
-                </p>
-
-                <p class="project-description"></p>
-
-                <p class="project-description" 
-                  data-en="AI Behavior Trees for Decision making, Pathfinding, and fine tuned hit reactions and sound responses with custom poise system and health management for realistic combat." 
-                  data-fr="Arbres de Comportement IA pour la Prise de Décision, la Recherche de Chemin, et des réactions aux coups et réponses sonores finement réglées avec un système de posture personnalisé et une gestion de la santé pour un combat réaliste.">
-                   AI Behavior Trees for Decision making, Pathfinding, and fine tuned hit reactions and sound responses with custom poise system and health management for realistic combat.
-                </p>
-
-                <p class="project-description"
-                  data-en="PPO Agent Successfully deployed and trained with a rewards and punishments, Through iterative Neural Network Adjustments." 
-                  data-fr="Agent PPO déployé et entraîné avec succès avec des récompenses et des punitions, via des ajustements itératifs du Réseau de Neurones.">
-                   PPO Agent Successfully deployed and trained with a rewards and punishments, Through iterative Neural Network Adjustments.
-                </p>
-
-                <p class="project-description"
-                  data-en="The agent's Neural Network evolved to navigate the arena, collect weapon, use item, and avoid attacks autonomously, effectively learning and mastering the boss fight." 
-                  data-fr="Le Réseau de Neurones de l'agent a évolué pour naviguer dans l'arène, collecter des armes, utiliser des objets et éviter les attaques de manière autonome, apprenant et maîtrisant efficacement le combat de boss.">
-                   The agent's Neural Network evolved to navigate the arena, collect weapon, use item, and avoid attacks autonomously, effectively learning and mastering the boss fight.
-                </p>
-
+                <h2 class="project-title" data-en="GPU Driver Profiling and Tracing on Linux" data-fr="Profilage et Traçage de Pilote GPU sous Linux">GPU Driver Profiling and Tracing on Linux</h2>
+                <ul class="project-points">
+                  <li data-en="Designed a multithreaded GPU profiling tool using CUDA C++ and NVIDIA Driver APIs on Linux." data-fr="Conçu un outil de profilage GPU multithread en CUDA C++ avec les API du pilote NVIDIA sous Linux.">Designed a multithreaded GPU profiling tool using CUDA C++ and NVIDIA Driver APIs on Linux.</li>
+                  <li data-en="Measured GPU utilization, memory and kernel execution, implementing thread-safe sampling and process control." data-fr="Mesuré l&#x27;utilisation du GPU, la mémoire et l&#x27;exécution des kernels, avec un échantillonnage thread-safe et un contrôle des processus.">Measured GPU utilization, memory and kernel execution, implementing thread-safe sampling and process control.</li>
+                  <li data-en="Applied Linux kernel tracing with eBPF and build tools like CMake to benchmark real-time CPU and GPU workloads." data-fr="Utilisé le traçage noyau Linux avec eBPF et des outils de build comme CMake pour évaluer des charges CPU et GPU en temps réel.">Applied Linux kernel tracing with eBPF and build tools like CMake to benchmark real-time CPU and GPU workloads.</li>
+                </ul>
                 <hr>
-
-                <p class="project-skills" 
-                  data-en="Skills: UE5, AI, Machine Learning, Reinforcement Learning, PPO, C++, Game Development" 
-                  data-fr="Compétences : UE5, IA, Apprentissage Automatique, Apprentissage par Renforcement, PPO, C++, Développement de Jeux">
-                   Skills: UE5, AI, Machine Learning, Reinforcement Learning, PPO, C++, Game Development
-                </p>
-
+                <p class="project-skills" data-en="Skills: CUDA C++, NVIDIA Driver APIs, Linux, eBPF, CMake, Multithreading, Profiling" data-fr="Compétences : CUDA C++, API Pilote NVIDIA, Linux, eBPF, CMake, Multithreading, Profilage">Skills: CUDA C++, NVIDIA Driver APIs, Linux, eBPF, CMake, Multithreading, Profiling</p>
               </div>
             </div>
 
+            <!-- Project 6 -->
+            <div class="project" data-position="5">
+              <div class="project-image"><img src="/images/NeMo.png" alt="NVIDIA NeMo agent" loading="lazy" /></div>
+              <div class="project-content">
+                <h2 class="project-title" data-en="Multimodal Agent with NVIDIA NeMo" data-fr="Agent Multimodal avec NVIDIA NeMo">Multimodal Agent with NVIDIA NeMo</h2>
+                <ul class="project-points">
+                  <li data-en="Architected a multimodal VLM and TTS agent using NVIDIA NeMo and PyTorch via a NAT workflow." data-fr="Architecturé un agent multimodal VLM et TTS avec NVIDIA NeMo et PyTorch via un workflow NAT.">Architected a multimodal VLM and TTS agent using NVIDIA NeMo and PyTorch via a NAT workflow.</li>
+                  <li data-en="Fine-tuned models adding TensorRT quantization for inference, used NAT Eval and Phoenix for observability." data-fr="Affiné les modèles avec quantification TensorRT pour l&#x27;inférence, et utilisé NAT Eval et Phoenix pour l&#x27;observabilité.">Fine-tuned models adding TensorRT quantization for inference, used NAT Eval and Phoenix for observability.</li>
+                  <li data-en="Deployed production-grade NIMs via NAT UI on Triton Inference Server, ensuring scalable and reliable inference." data-fr="Déployé des NIMs de niveau production via NAT UI sur Triton Inference Server, pour une inférence fiable et évolutive.">Deployed production-grade NIMs via NAT UI on Triton Inference Server, ensuring scalable and reliable inference.</li>
+                </ul>
+                <hr>
+                <p class="project-skills" data-en="Skills: NVIDIA NeMo, PyTorch, VLM, TTS, TensorRT, Triton, NIM, Observability" data-fr="Compétences : NVIDIA NeMo, PyTorch, VLM, TTS, TensorRT, Triton, NIM, Observabilité">Skills: NVIDIA NeMo, PyTorch, VLM, TTS, TensorRT, Triton, NIM, Observability</p>
+              </div>
+            </div>
+
+            <!-- Project 7 -->
+            <div class="project" data-position="6">
+              <div class="project-image"><img src="/images/IsaacLab.png" alt="Isaac Lab robot" loading="lazy" /></div>
+              <div class="project-content">
+                <h2 class="project-title" data-en="Isaac Lab Lidar-based Robot Simulation" data-fr="Simulation de Robot Lidar sous Isaac Lab">Isaac Lab Lidar-based Robot Simulation</h2>
+                <ul class="project-points">
+                  <li data-en="Simulated a navigational robot in NVIDIA Isaac Lab using Warp ray-casters to train across 100+ environments." data-fr="Simulé un robot de navigation dans NVIDIA Isaac Lab avec des ray-casters Warp pour l&#x27;entraîner sur plus de 100 environnements.">Simulated a navigational robot in NVIDIA Isaac Lab using Warp ray-casters to train across 100+ environments.</li>
+                  <li data-en="Trained a PyTorch multimodal sensor system with Lidar and odometry for reward-based decision making." data-fr="Entraîné un système de capteurs multimodal PyTorch avec Lidar et odométrie pour une prise de décision par récompense.">Trained a PyTorch multimodal sensor system with Lidar and odometry for reward-based decision making.</li>
+                  <li data-en="Deployed a TensorRT-optimized policy on a desktop GPU, validating the full sim-to-real deployment pipeline." data-fr="Déployé une politique optimisée TensorRT sur un GPU de bureau, validant tout le pipeline de déploiement sim-to-real.">Deployed a TensorRT-optimized policy on a desktop GPU, validating the full sim-to-real deployment pipeline.</li>
+                </ul>
+                <hr>
+                <p class="project-skills" data-en="Skills: Isaac Lab, Warp, PyTorch, Lidar, Reinforcement Learning, TensorRT, Sim-to-Real" data-fr="Compétences : Isaac Lab, Warp, PyTorch, Lidar, Apprentissage par Renforcement, TensorRT, Sim-to-Real">Skills: Isaac Lab, Warp, PyTorch, Lidar, Reinforcement Learning, TensorRT, Sim-to-Real</p>
+              </div>
+            </div>
+
+            <!-- Project 8 -->
+            <div class="project" data-position="7">
+              <div class="project-image"><img src="/images/Jarvis.png" alt="Jarvis smart car" loading="lazy" /></div>
+              <div class="project-content">
+                <h2 class="project-title" data-en="Jarvis The Car Assistant" data-fr="Jarvis L&#x27;Assistant Voiture">Jarvis The Car Assistant</h2>
+                <ul class="project-points">
+                  <li data-en="An autonomous, voice-interactive smart car built from scratch on Jetson Nano, with optimized CUDA/TensorRT pipelines and custom hardware." data-fr="Une voiture intelligente autonome et vocale construite de zéro sur Jetson Nano, avec des pipelines CUDA/TensorRT optimisés et du matériel sur mesure.">An autonomous, voice-interactive smart car built from scratch on Jetson Nano, with optimized CUDA/TensorRT pipelines and custom hardware.</li>
+                  <li data-en="Control panel for real-time monitoring and mode switching via a web interface, with manual control (arrows / DualShock) over LAN/HTTP." data-fr="Panneau de contrôle pour la surveillance en temps réel et le changement de mode via une interface web, avec contrôle manuel (flèches / DualShock) en LAN/HTTP.">Control panel for real-time monitoring and mode switching via a web interface, with manual control (arrows / DualShock) over LAN/HTTP.</li>
+                  <li data-en="Talks &amp; listens, recognizes faces, follows lanes, reads traffic signs, tracks colors, follows you, and greets you with a cloned voice and selectable personality." data-fr="Parle et écoute, reconnaît les visages, suit les voies, lit les panneaux, suit les couleurs, vous suit, et vous salue avec une voix clonée et une personnalité au choix.">Talks &amp; listens, recognizes faces, follows lanes, reads traffic signs, tracks colors, follows you, and greets you with a cloned voice and selectable personality.</li>
+                  <li data-en="Everything runs locally with low latency and 10+ FPS under heavy load." data-fr="Tout fonctionne en local avec une faible latence et 10+ FPS sous forte charge.">Everything runs locally with low latency and 10+ FPS under heavy load.</li>
+                </ul>
+                <hr>
+                <p class="project-skills" data-en="Skills: Jetson, CUDA, LLM, Speech-To-Text, TTS, YOLO, Face Recognition, Lane Detection, TensorRT, Flask API" data-fr="Compétences : Jetson, CUDA, LLM, Reconnaissance Vocale, Synthèse Vocale, YOLO, Reconnaissance Faciale, Détection de Voie, TensorRT, API Flask">Skills: Jetson, CUDA, LLM, Speech-To-Text, TTS, YOLO, Face Recognition, Lane Detection, TensorRT, Flask API</p>
+              </div>
+            </div>
+
+            <!-- Project 9 -->
+            <div class="project" data-position="8">
+              <div class="project-image"><img src="/images/Maze.png" alt="Maze solver" loading="lazy" /></div>
+              <div class="project-content">
+                <h2 class="project-title" data-en="Generative Maze Solver" data-fr="Générateur et Solveur de Labyrinthe">Generative Maze Solver</h2>
+                <ul class="project-points">
+                  <li data-en="Procedurally generated mazes of customizable size in Python using Prim&#x27;s algorithm." data-fr="Labyrinthes générés procéduralement, de taille personnalisable, en Python avec l&#x27;algorithme de Prim.">Procedurally generated mazes of customizable size in Python using Prim&#x27;s algorithm.</li>
+                  <li data-en="GUI interface with randomizable start and goal positions, converted with Qt into a desktop app." data-fr="Interface graphique avec positions de départ et d&#x27;arrivée aléatoires, convertie avec Qt en application de bureau.">GUI interface with randomizable start and goal positions, converted with Qt into a desktop app.</li>
+                </ul>
+                <hr>
+                <p class="project-skills" data-en="Skills: Python, Prim&#x27;s Algorithm, Pathfinding, PyQt, GUI" data-fr="Compétences : Python, Algorithme de Prim, Recherche de Chemin, PyQt, Interface Graphique">Skills: Python, Prim&#x27;s Algorithm, Pathfinding, PyQt, GUI</p>
+              </div>
+            </div>
 
 
         <!----------------- Arrows ---------------------->
-            <button class="nav-arrow prev" onclick="moveCarousel(-1)"> ❮ </button>
-            <button class="nav-arrow next" onclick="moveCarousel(1)"> ❯ </button>
+            <button class="nav-arrow prev" onclick="moveCarousel(-1)" aria-label="Previous project"> ❮ </button>
+            <div class="project-counter"><span id="current-project">1</span> / <span id="total-projects">9</span></div>
+            <button class="nav-arrow next" onclick="moveCarousel(1)" aria-label="Next project"> ❯ </button>
 
 
           </div>
@@ -762,7 +679,7 @@
         <div class="contact-block">
 
           <div class="contact-left">
-            <img src="/icon/world.gif" alt="" class="">
+            <img src="/icon/world.gif" alt="" onerror="this.style.display='none'">
           </div>
 
 
@@ -925,38 +842,6 @@
     </script>
 
 
-    <!----------  Language Toggle ------------>
-        <script>
-      let currentLanguage = 'en';
-      const languageToggle = document.getElementById('language-toggle');
-
-      function toggleLanguage() {
-        currentLanguage = currentLanguage === 'en' ? 'fr' : 'en';
-        updateLanguage();
-        if(languageToggle) languageToggle.textContent = currentLanguage.toUpperCase();
-      }
-
-      function updateLanguage() {
-        document.querySelectorAll('[data-en]').forEach(element => {
-          if (element.hasAttribute('data-en-placeholder')) {
-            element.placeholder = currentLanguage === 'en' 
-              ? element.getAttribute('data-en-placeholder') 
-              : element.getAttribute('data-fr-placeholder');
-          } 
-          else {
-            element.textContent = currentLanguage === 'en' 
-              ? element.getAttribute('data-en') 
-              : element.getAttribute('data-fr');
-          }
-        });
-
-        // 2. Sync the About section specific logic if needed
-        if(window.switchAboutLanguage) window.switchAboutLanguage(currentLanguage);
-      }
-
-      if(languageToggle) languageToggle.addEventListener('click', toggleLanguage);
-    </script>
-
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const sections = document.querySelectorAll(".section");
@@ -1041,7 +926,7 @@
     <!----------  Project Toggle ------------>
     <script>
       let currentPosition = 0;
-      const totalProjects = 5;
+      const totalProjects = 9;
       const carousel = document.getElementById('carousel');
       const currentProjectElement = document.getElementById('current-project');
       const totalProjectsElement = document.getElementById('total-projects');
