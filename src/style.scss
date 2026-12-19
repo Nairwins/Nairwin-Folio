@@ -1467,7 +1467,8 @@
 
 /* Large tablets / desktop: neighbours visible, arrows at the sides */
 @media screen and (min-width: 901px) and (min-height: 561px) {
-  .project-counter { bottom: -4vh; }
+  .project { top: 0; height: calc(100% - 44px); }
+  .project-counter { bottom: 6px; }
 }
 
 /* Tablets in compact layout: scale things up a little */

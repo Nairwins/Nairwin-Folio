@@ -940,9 +940,12 @@
       function updateCarousel() {
           const projects = document.querySelectorAll('.project');
           projects.forEach((project, index) => {
-              let position = index - currentPosition;
-              if (position > 2) position -= totalProjects;
-              else if (position < -2) position += totalProjects;
+              // shortest circular distance to the active card
+              let position = ((index - currentPosition) % totalProjects + totalProjects) % totalProjects;
+              if (position > totalProjects / 2) position -= totalProjects;
+              // everything further than 2 steps away is parked off-screen (3 / -3)
+              if (position > 2) position = 3;
+              else if (position < -2) position = -3;
               project.setAttribute('data-position', position);
           });
           if(currentProjectElement) currentProjectElement.textContent = currentPosition + 1;
