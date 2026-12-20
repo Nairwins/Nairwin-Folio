@@ -40,24 +40,18 @@
     }
 
     .loading-text {
-      font-size: clamp(20px, 5.5vw, 30px);
+      font-size: 30px;
       letter-spacing: 2px;
-      width: 90vw;
-      line-height: 1.2;
       position: fixed;
-      top: 33%;
+      top: 37%;
       left: 50%;
       transform: translate(-50%, -50%);
     }
 
     /* Moon Loader */
     .moon-loader {
-      --moon-size: clamp(48px, min(20vw, 15vh), 140px);
-      width: var(--moon-size);
-      height: var(--moon-size);
-      position: fixed;
-      top: 6%;
-      left: calc(50% - var(--moon-size) / 2);
+      width: 10vw;
+      height: 10vw;
       border-radius: 50%;
       background: linear-gradient(135deg, #f5f5dc 0%, #fffacd 100%);
       box-shadow: 0 0 40px rgba(255, 250, 205, 0.6);
@@ -81,7 +75,7 @@
       position: fixed;
       top: 50%;
       left: 50%;
-      width: min(80vw, 520px);
+      width: 50%;
       height: 20px;
       transform: translate(-50%, -50%);
       border-radius: 50px;
@@ -98,9 +92,8 @@
       top: 65%;
       left: 50%;
       transform: translate(-50%, -50%);
-      padding: 14px clamp(24px, 8vw, 50px);
-      white-space: nowrap;
-      font-size: clamp(15px, 4.5vw, 20px);
+      padding: 15px 50px;
+      font-size: 20px;
       letter-spacing: 3px;
       font-weight: bold;
       text-transform: uppercase;
@@ -113,6 +106,18 @@
       transition: all 0.3s ease;
     }
     
+
+
+    /* Small screens only: keep the original layout, just scale text to fit */
+    @media (max-width: 600px) {
+      .loading-text { font-size: clamp(18px, 5.5vw, 26px); width: 90vw; text-align: center; }
+      .moon-loader { width: 22vw; height: 22vw; }
+      .progress-container { width: 80%; }
+      #enter-btn { padding: 14px 32px; font-size: 16px; white-space: nowrap; }
+    }
+    @media (max-height: 450px) and (orientation: landscape) {
+      .moon-loader { width: 14vh; height: 14vh; margin-bottom: 10px; }
+    }
 
     </style>
 
