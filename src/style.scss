@@ -361,15 +361,10 @@
    ============================================================ */
 .sub-section-group {
   position: absolute;
+  /* same position/size as the original design (model used to be inset 10% / 5%) */
   top: 51.6vh;
-  right: calc(5vw - 24px);
-  width: calc(40% + 48px);
-  padding: 8px 24px;
-  box-sizing: border-box;
-  max-height: 80vh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
+  right: 5vw;
+  width: 36vw;
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -505,9 +500,15 @@
 
 /* Expand text for active sub-section */
 .sub-section.sub-active .sub-section-text {
-  max-height: min(46vh, 380px);
+  max-height: 200px;
   opacity: 1;
   padding: 10px 20px;
+}
+
+
+.sub-section-group[data-for="section1"] .sub-section.sub-active .sub-section-text,
+.sub-section-group[data-for="section3"] .sub-section.sub-active .sub-section-text {
+  max-height: min(40vh, 320px);
 }
 
 
@@ -1260,7 +1261,6 @@
 /* Keep long words / FR strings from overflowing */
 .project-title, .project-points li, .sub-section-text, .skill-name, .category-header {
   overflow-wrap: anywhere;
-  hyphens: auto;
 }
 
 /* Safety: respect reduced motion */
@@ -1352,6 +1352,9 @@
     transform: none;
     gap: 10px;
     padding: 0 0 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
   .sub-section-title {
